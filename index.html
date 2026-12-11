@@ -27,7 +27,7 @@
     <div class="hero-grid shell">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot"></span> NYU Tandon · Foundations of Robotics · Fall 2026</p>
-        <h1>Can one robot policy sort cubes by color?</h1>
+        <h1>Is it possible to sort 6 colored cubes (2 blue, 2 yellow and 2 red) into sectioned areas autonomously within 90 seconds.</h1>
         <p class="hero-lead">We trained Action Chunking with Transformers (ACT) to pick up and sort red, blue, and yellow cubes with a low-cost SO-101 arm. Fine-tuning improved throughput, but reliable autonomous sorting remains an open challenge.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#results">See the results <span aria-hidden="true">↓</span></a>
@@ -80,18 +80,18 @@
         <div class="setup-copy">
           <div class="section-kicker"><span>02</span> Experimental setup</div>
           <h2>A compact, measured workspace</h2>
-          <p>Trials used a 45 × 45 cm grasp workspace in front of the robot. Each 4 cm cube was sorted into one of three 10 × 20 cm target areas. Runs lasted 90 seconds, with 3–6 cubes placed for each run.</p>
+          <p>Trials used a 45 × 45 cm² grasp workspace in front of the robot. Each 4 cm cube was sorted into one of three 10 × 20 cm² target areas. Runs lasted 90 seconds, with 3–6 cubes placed for each run.</p>
           <ul class="spec-list">
-            <li><span>Workspace</span><strong>45 × 45 cm</strong></li>
-            <li><span>Cube size</span><strong>4 × 4 × 4 cm</strong></li>
-            <li><span>Target areas</span><strong>3 × 10 × 20 cm</strong></li>
-            <li><span>Vision</span><strong>Base camera + wrist camera</strong></li>
+            <li><span>Workspace</span><strong>45 × 45 cm²</strong></li>
+            <li><span>Cube size</span><strong>4 × 4 × 4 cm³</strong></li>
+            <li><span>Target areas</span><strong>3 × (10×20) cm²</strong></li>
+            <li><span>Vision</span><strong>Base camera + Arm camera</strong></li>
           </ul>
           <p class="small-note">ArUco markers were visible on the target areas, but ArUco detection was not used by the sorting policy. The mobile base was stationary for the reported trials.</p>
         </div>
         <figure class="setup-figure">
           <img src="assets/workspace-setup.jpg" alt="Annotated top-down photograph of the 45 by 45 centimeter grasp workspace, cubes, cameras, robot, and three target areas">
-          <figcaption>Test layout from the project presentation. The robot's front and wrist cameras observe the workspace.</figcaption>
+          <figcaption>Test layout from the project presentation. The robot's front and arm cameras observe the workspace.</figcaption>
         </figure>
       </div>
     </section>
@@ -129,7 +129,7 @@
         <div class="training-strip" aria-label="Training stages">
           <div><span class="stage-dot stage-blue"></span><strong>70k</strong><small>from scratch<br>70,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
-          <div><span class="stage-dot stage-orange"></span><strong>ft</strong><small>fine-tune<br>30,000 steps</small></div>
+          <div><span class="stage-dot stage-orange"></span><strong>ft1</strong><small>fine-tune<br>30,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
           <div><span class="stage-dot stage-teal"></span><strong>ft2</strong><small>new focus<br>30,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
@@ -217,7 +217,6 @@
         <div class="section-kicker"><span>05</span> Demonstrations</div>
         <div class="section-heading">
           <h2>Watch the robot learn</h2>
-          <p>Videos are embedded from Google Drive. If a player asks for access, update that file's General access to “Anyone with the link — Viewer.”</p>
         </div>
         <div class="video-grid">
           <article class="video-card">
@@ -247,11 +246,16 @@
 
     <section class="section conclusion-section">
       <div class="shell conclusion-grid">
-        <div><div class="section-kicker"><span>06</span> Conclusion</div><h2>A meaningful improvement—<br>not yet a solved task.</h2></div>
+        <div><div class="section-kicker"><span>06</span></div><h2>Conclusion</h2></div>
         <div class="conclusion-copy">
-          <p class="lead-copy">Fine-tuning changed behavior in measurable ways. ft2 sorted more cubes per run than the 70k baseline and recorded no empty placements in its six observed empty-placement opportunities. Yet even the strongest model managed only 0.60 cubes per 90 seconds against a 4.9-cube human baseline.</p>
-          <p>The gap points to the next work: clearer camera views and demonstrations, a more controlled background, better coverage of difficult cube arrangements, and more trials. Compute limits also forced temporal ensembling to be disabled, which may have affected action smoothness and robustness. These are plausible directions for future experiments, not effects established by this study.</p>
-          <div class="conclusion-stat"><strong>2</strong><span>maximum cubes sorted in any one policy trial</span></div>
+          <ul class="conclusion-list">
+            <li>The maximum number of successful cubes sorted was 2 per trial.</li>
+            <li>Given more than 90 seconds, cube sorting would have been more successful</li>
+            <li>Would love to have tested more methods, trying to improve the policies</li>
+            <li>There were computing limitations
+              <ul><li>Disabled the Temporal Ensembling</li></ul>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -279,8 +283,8 @@
         <div class="section-kicker"><span>08</span> The team</div>
         <h2>Group 6 · Team CEL</h2>
         <div class="team-grid">
-          <article><span class="avatar avatar-carl">C</span><div><h3>Carl</h3><p>Map Setup · CAD &amp; 3D Printing</p></div></article>
-          <article><span class="avatar avatar-laura">L</span><div><h3>Laura</h3><p>Troubleshooting &amp; Support</p></div></article>
+          <article><span class="avatar avatar-carl">C</span><div><h3>Carl</h3><p>Map Setup · CAD &amp; 3D Printing · Website creation</p></div></article>
+          <article><span class="avatar avatar-laura">L</span><div><h3>Laura</h3><p>Troubleshooting &amp; Support · Website creation</p></div></article>
           <article><span class="avatar avatar-edeab">E</span><div><h3>Edeab</h3><p>Dataset · Experiments</p></div></article>
         </div>
       </div>
