@@ -1,13 +1,13 @@
 # Cube Sorting with ACT — Group 6
 
-A responsive project website for ROB-GY 6003 at NYU Tandon. It presents the ACT training approach, measured sorting results, presentation plots, experimental setup, and Google Drive demonstrations.
+A responsive project website for ROB-GY 6003 at NYU Tandon. It presents the ACT training approach, measured sorting results, presentation plots, experimental setup, and video demonstrations.
 
 ## Files
 
 - `index.html`, `styles.css`, and `script.js` — website source
-- `assets/` — plots and setup image extracted from the project presentation
+- `assets/` — presentation plots, setup image, and web-ready MP4 demonstrations
 
-The embedded Drive videos must be shared as **Anyone with the link — Viewer** for public visitors to play them.
+The demonstration clips are hosted in `assets/videos/`. Training 1 retains audio; the other three MP4s have no audio track and their players start muted.
 
 ## Preview locally
 
