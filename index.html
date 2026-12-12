@@ -117,7 +117,7 @@
           <article class="process-card">
             <span class="process-num">03</span><div class="process-icon icon-run" aria-hidden="true"></div>
             <h3>Run on hardware</h3>
-            <p>On a Beelink Intel N95, the policy sent a 100-step action chunk and replanned approximately every 0.76 seconds.</p>
+            <p>On a Beelink Intel N95, each plan took about 0.76 s to compute; the arm then executed the full 100-step chunk before replanning.</p>
           </article>
           <article class="process-card">
             <span class="process-num">04</span><div class="process-icon icon-measure" aria-hidden="true"></div>
@@ -129,9 +129,9 @@
         <div class="training-strip" aria-label="Training stages">
           <div><span class="stage-dot stage-blue"></span><strong>70k</strong><small>from scratch<br>70,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
-          <div><span class="stage-dot stage-orange"></span><strong>ft1</strong><small>fine-tune<br>30,000 steps</small></div>
+          <div><span class="stage-dot stage-orange"></span><strong>ft</strong><small>fine-tune of 70k<br>20,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
-          <div><span class="stage-dot stage-teal"></span><strong>ft2</strong><small>new focus<br>30,000 steps</small></div>
+          <div><span class="stage-dot stage-teal"></span><strong>ft2</strong><small>new focus (from 70k)<br>30,000 steps</small></div>
           <span class="stage-arrow" aria-hidden="true">→</span>
           <div><span class="stage-dot stage-yellow"></span><strong>ft3</strong><small>recovery fine-tune<br>10,000 steps</small></div>
         </div>
@@ -195,11 +195,6 @@
           <figcaption>Loss scales and training data differ between scratch training and fine-tuning.</figcaption>
         </figure>
 
-        <figure class="source-table-figure">
-          <figcaption><span>Original comparison table</span></figcaption>
-          <img src="assets/experiment-results.png" alt="Original project presentation table comparing 70k, ft2, and ft3 runs, sorted cubes, throughput versus human, and false-positive rates">
-        </figure>
-
         <div class="observations">
           <div><p class="eyebrow">What we observed</p><h3>Failure patterns matter</h3></div>
           <ul>
@@ -255,10 +250,8 @@
           <ul class="resource-list">
             <li><a href="https://huggingface.co/docs/lerobot/notebooks#training-act" target="_blank" rel="noreferrer">LeRobot ACT training notebook <span>↗</span></a></li>
             <li><a href="https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx" target="_blank" rel="noreferrer">LeRobot ACT documentation <span>↗</span></a></li>
-            <li><a href="https://huggingface.co/datasets/gpudad/so101_pick_cube_v2" target="_blank" rel="noreferrer">SO-101 pick-cube dataset reference <span>↗</span></a></li>
             <li><a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noreferrer">Zhao et al., “Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware” (2023) <span>↗</span></a></li>
             <li><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noreferrer">Hugging Face LeRobot <span>↗</span></a></li>
-            <li><a href="https://docs.ros.org/en/rolling/index.html" target="_blank" rel="noreferrer">ROS 2 documentation <span>↗</span></a></li>
             <li><a href="https://sites.google.com/nyu.edu/rob-gy6003/home" target="_blank" rel="noreferrer">ROB-GY 6003 course site <span>↗</span></a></li>
           </ul>
         </div>
