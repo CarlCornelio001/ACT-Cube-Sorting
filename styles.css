@@ -175,6 +175,18 @@ h3 { font-size: 1.28rem; line-height: 1.3; }
 .fact-label { display: block; margin-bottom: 9px; color: var(--muted); font-size: .69rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .project-facts strong { font-size: .9rem; line-height: 1.5; }
 
+.background-section { background: white; }
+.background-copy { max-width: 920px; }
+.background-copy h2 { margin-bottom: 18px; }
+.background-copy p { color: #49556b; font-size: 1rem; line-height: 1.75; }
+.background-copy .act-heading { margin-top: 48px; }
+.background-copy a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.background-copy code { font-size: .9em; }
+.diagram-stack { display: grid; gap: 24px; margin-top: 42px; }
+.technical-figure { margin: 0; padding: 12px; border: 1px solid var(--line); background: var(--mist); box-shadow: var(--shadow); }
+.technical-figure img { width: 100%; height: auto; background: white; }
+.technical-figure figcaption { padding: 12px 4px 2px; color: var(--muted); font-size: .75rem; }
+
 .setup-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 58px; align-items: center; }
 .setup-copy h2 { margin-bottom: 18px; }
 .setup-copy > p:not(.small-note) { color: var(--muted); font-size: .94rem; }

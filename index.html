@@ -17,6 +17,7 @@
       </button>
       <div class="nav-links" id="nav-links">
         <a href="#project">Project</a>
+        <a href="#background">Background</a>
         <a href="#approach">Approach</a>
         <a href="#results">Results</a>
         <a href="#videos">Videos</a>
@@ -75,10 +76,35 @@
       </div>
     </section>
 
+    <section class="section background-section" id="background">
+      <div class="shell">
+        <div class="section-kicker"><span>02</span> Introduction &amp; ACT</div>
+        <div class="background-copy">
+          <h2>Introduction</h2>
+          <p>Training a robot arm to pick up an item and place it into an offset container is a classic practice implementation of ACT. Such simple pick-and-place tasks can be trained within a few hours and with less than 50 demonstrations. We decided to explore a twist on this classic problem, by investigating whether or not a single policy of ACT can be trained on a more complicated pick-and-place task: pick a cube up from a spread of cubes, and sort the cube based on its color.</p>
+          <p>Sorting items that are similar in shape but differ in size can be repetitive, time-consuming and labor intensive. Compared to other imitation learning policies, ACT is lightweight and relatively easy to train. If it is possible to train a single policy using ACT to separate similar items by color, in this case cubes, then this opens up possible applications of using ACT in industrial environments.</p>
+
+          <h2 class="act-heading">Action Chunking with Transformers</h2>
+          <p>ACT introduces Action Chunking: instead of predicting a single next-action, the policy outputs a sequence, or chunk, of actions. After a set timestep, the policy re-predicts a new action chunk. Normally, ACT calculates the current action by taking a weighted average of all the chunks at that time step (temporal ensembling). Because of computational limitations, we don't use temporal ensembling.</p>
+          <p>ACT is a Conditional Variational Autoencoder (CVAE) with an encoder and decoder. The encoder turns the action sequence and robot state into the style variable. By default, <i>z</i> is set to 0. The decoder of ACT has its own encoder and decoder which outputs the next action chunk. LeRobot implements ACT in <a href="https://github.com/huggingface/lerobot/blob/main/src/lerobot/policies/act/modeling_act.py" target="_blank" rel="noreferrer"><code>modeling_ACT.py</code></a>.</p>
+        </div>
+        <div class="diagram-stack">
+          <figure class="technical-figure">
+            <img src="assets/coordinate-frame-flowchart.png" alt="Flowchart showing map, robot base, end-effector, and cube coordinate frames, with ArUco localization, arm kinematics, and vision detection.">
+            <figcaption>Coordinate frame flowchart.</figcaption>
+          </figure>
+          <figure class="technical-figure">
+            <img src="assets/act-block-diagram.png" alt="ACT system block diagram showing offline training, camera and joint inputs, the ACT encoder and decoder, action chunks, the follower arm, and workspace feedback.">
+            <figcaption>ACT block diagram, from offline training through robot execution and feedback.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section setup-section">
       <div class="shell setup-grid">
         <div class="setup-copy">
-          <div class="section-kicker"><span>02</span> Experimental setup</div>
+          <div class="section-kicker"><span>03</span> Experimental setup</div>
           <h2>A compact, measured workspace</h2>
           <p>Trials used a 45 × 45 cm² grasp workspace in front of the robot. Each 4 cm cube was sorted into one of three 10 × 20 cm² target areas. Runs lasted 90 seconds, with 3–6 cubes placed for each run.</p>
           <ul class="spec-list">
@@ -98,7 +124,7 @@
 
     <section class="section approach-section" id="approach">
       <div class="shell">
-        <div class="section-kicker"><span>03</span> Approach</div>
+        <div class="section-kicker"><span>04</span> Approach</div>
         <div class="section-heading">
           <h2>Demonstrate, train, fine-tune, test</h2>
           <p>ACT predicts chunks of arm actions from camera images and joint positions. The policy runs on the robot; training was performed separately.</p>
@@ -140,7 +166,7 @@
 
     <section class="section results-section" id="results">
       <div class="shell">
-        <div class="section-kicker"><span>04</span> Results</div>
+        <div class="section-kicker"><span>05</span> Results</div>
         <div class="results-heading">
           <div>
             <p class="eyebrow">Real-world comparison</p>
@@ -208,7 +234,7 @@
 
     <section class="section videos-section" id="videos">
       <div class="shell">
-        <div class="section-kicker"><span>05</span> Demonstrations</div>
+        <div class="section-kicker"><span>06</span> Demonstrations</div>
         <div class="section-heading">
           <h2>Watch the robot learn</h2>
         </div>
@@ -235,7 +261,7 @@
 
     <section class="section conclusion-section">
       <div class="shell conclusion-grid">
-        <div><div class="section-kicker"><span>06</span></div><h2>Conclusion</h2></div>
+        <div><div class="section-kicker"><span>07</span></div><h2>Conclusion</h2></div>
         <div class="conclusion-copy">
           <p class="lead-copy">The robot sorted at most two cubes in a single trial. The best fine-tuned policy averaged 0.60 cubes per 90 seconds, compared with 4.9 cubes through human teleoperation. We believe longer trials could have improved sorting, and would have liked to test more ways to improve the policies. Computing limits constrained experimentation and required disabling temporal ensembling.</p>
         </div>
@@ -244,7 +270,7 @@
 
     <section class="section references-section">
       <div class="shell">
-        <div class="section-kicker"><span>07</span> Resources & references</div>
+        <div class="section-kicker"><span>08</span> Resources & references</div>
         <div class="reference-grid">
           <div><h2>Build on open tools</h2><p>Project implementation and background references.</p></div>
           <ul class="resource-list">
@@ -260,7 +286,7 @@
 
     <section class="section team-section" id="team">
       <div class="shell">
-        <div class="section-kicker"><span>08</span> The team</div>
+        <div class="section-kicker"><span>09</span> The team</div>
         <h2>Group 6 · Team CEL</h2>
         <div class="team-grid">
           <article><span class="avatar avatar-carl">C</span><div><h3>Carl</h3><p>Map Setup · CAD &amp; 3D Printing · Website creation</p></div></article>
